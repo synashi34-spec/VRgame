@@ -7,6 +7,10 @@ Shader "Custom/LocalFocusFog"
         _FogColor ("Fog Color", Color) = (0.6, 0.65, 0.7, 1)
         _BaseFogAmount ("Base Fog Amount (0-1)", Range(0, 1)) = 1.0
 
+        [Header(Player Feet Fog Settings)]
+        _PlayerClearRadius ("Player Feet Radius", Float) = 1.2
+        _PlayerEdgeSoftness ("Player Feet Softness", Float) = 1.0
+
         [Header(Speaker Fog Settings)]
         _ClearRadius ("Speaker Clear Radius", Float) = 2.5
         _EdgeSoftness ("Speaker Edge Softness", Float) = 2.5
@@ -49,6 +53,9 @@ Shader "Custom/LocalFocusFog"
             fixed4 _FogColor;
             float _BaseFogAmount;
 
+            float _PlayerClearRadius;
+            float _PlayerEdgeSoftness;
+
             float _ClearRadius;
             float _EdgeSoftness;
 
@@ -88,7 +95,12 @@ Shader "Custom/LocalFocusFog"
                 fixed4 col = tex2D(_MainTex, i.uv) * _Color;
                 col.rgb *= ndotl;
 
-                // 1. 話者の霧の晴れ具合（これまで通り）
+                // 0. プレイヤーの足元（水平距離 X, Z）の霧を常になくす
+                // ※高さを無視して水平距離だけで測ることで、頭(Main Camera)の位置から足元の床まで確実に晴れる
+                float dPlayerXZ = distance(i.worldPos.xz, _PlayerPos.xz);
+                float playerReveal = 1.0 - smoothstep(_PlayerClearRadius, _PlayerClearRadius + _PlayerEdgeSoftness, dPlayerXZ);
+
+                // 1. 話者の霧の晴れ具合
                 float speakerReveal = 0.0;
                 if (_SpeakerPos.w > 0.001)
                 {
@@ -97,17 +109,17 @@ Shader "Custom/LocalFocusFog"
                     speakerReveal = spatialFade * _SpeakerPos.w;
                 }
 
-                // 2. みかん（依頼物）までの道の霧の晴れ具合（幅を狭く・少し霧を残す）
+                // 2. みかん（依頼物）までの道の霧の晴れ具合
                 float itemReveal = 0.0;
                 if (_ItemPos.w > 0.001)
                 {
                     float dItem = DistanceToSegment(i.worldPos, _PlayerPos.xyz, _ItemPos.xyz);
                     float itemFade = 1.0 - smoothstep(_ItemClearRadius, _ItemClearRadius + _ItemEdgeSoftness, dItem);
-                    // _ItemMaxReveal を掛けることで、道の中心でも完全には晴れず少し霧が残る
                     itemReveal = itemFade * _ItemPos.w * _ItemMaxReveal;
                 }
 
-                float totalReveal = max(speakerReveal, itemReveal);
+                // 足元・話者・みかんの3つのうち最も晴れている度合いを採用
+                float totalReveal = max(playerReveal, max(speakerReveal, itemReveal));
                 float fogFactor = (1.0 - totalReveal) * _BaseFogAmount;
 
                 col.rgb = lerp(col.rgb, _FogColor.rgb, fogFactor);
