@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class SpeakerHandoverZone : MonoBehaviour
+public class SpeakerHandoverZone_B : MonoBehaviour
 {
     public enum DeliveryActionType
     {

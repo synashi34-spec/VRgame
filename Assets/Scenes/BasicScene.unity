@@ -157,7 +157,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &203322284
 MonoBehaviour:
@@ -576,7 +576,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &452463679
 PrefabInstance:
@@ -902,7 +902,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &642557920
 MonoBehaviour:
@@ -913,7 +913,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 642557913}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3a7c1f2452edcd4c83af7958e5b0c1f, type: 3}
+  m_Script: {fileID: 11500000, guid: 11a4cd1ea0571c144bb044115fdb143e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   focusFog: {fileID: 203322284}
@@ -1084,6 +1084,7 @@ GameObject:
   - component: {fileID: 933098604}
   - component: {fileID: 933098603}
   - component: {fileID: 933098602}
+  - component: {fileID: 933098609}
   m_Layer: 0
   m_Name: Speaker_C
   m_TagString: Untagged
@@ -1103,6 +1104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3a7c1f2452edcd4c83af7958e5b0c1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  focusFog: {fileID: 0}
+  targetItemMikan: {fileID: 0}
   speakerName: "\u8A71\u8005A"
   displayItemName: "\u307F\u304B\u3093"
   notificationUI: {fileID: 0}
@@ -1283,7 +1286,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 2665a1b283c27ef4684c250596c80339, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1328,6 +1331,29 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &933098609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933098601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ed43a7e9c60e0445817a7755767372b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  focusFog: {fileID: 203322284}
+  targetItemMikan: {fileID: 387383452}
+  speakerName: "\u8A71\u8005A"
+  displayItemName: "\u307F\u304B\u3093"
+  notificationUI: {fileID: 0}
+  requiredItemId: Mikan
+  actionType: 0
+  isCompleted: 0
+  speakerAudio: {fileID: 0}
+  readySound: {fileID: 0}
+  thankYouVoice: {fileID: 0}
 --- !u!1 &980033804 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7696548424635294048, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
@@ -1573,6 +1599,7 @@ GameObject:
   - component: {fileID: 1344825029}
   - component: {fileID: 1344825028}
   - component: {fileID: 1344825027}
+  - component: {fileID: 1344825034}
   m_Layer: 0
   m_Name: Speaker_B
   m_TagString: Untagged
@@ -1592,6 +1619,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3a7c1f2452edcd4c83af7958e5b0c1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  focusFog: {fileID: 0}
+  targetItemMikan: {fileID: 0}
   speakerName: "\u8A71\u8005A"
   displayItemName: "\u307F\u304B\u3093"
   notificationUI: {fileID: 0}
@@ -1772,7 +1801,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 1a2b18c3aea2e0d49b59c5f8be9c20da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1817,6 +1846,29 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1344825034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344825026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a7c1f2452edcd4c83af7958e5b0c1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  focusFog: {fileID: 203322284}
+  targetItemMikan: {fileID: 387383452}
+  speakerName: "\u8A71\u8005A"
+  displayItemName: "\u307F\u304B\u3093"
+  notificationUI: {fileID: 0}
+  requiredItemId: Mikan
+  actionType: 0
+  isCompleted: 0
+  speakerAudio: {fileID: 0}
+  readySound: {fileID: 0}
+  thankYouVoice: {fileID: 0}
 --- !u!1 &1628370676
 GameObject:
   m_ObjectHideFlags: 0
