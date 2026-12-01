@@ -19,7 +19,7 @@ namespace Unity.VRTemplate
     //
     // テスト用の隠し操作（待ち時間を飛ばして、プレイヤーの真正面の霧の先に出現させる）
     // ・VR：左右のスティックを両方押し込んだまま 3 秒（発動するとコントローラーが短く振動する）
-    // ・エディタ：Ctrl + Shift + F12
+    // ・エディタ：F9 と F10 を同時に押したまま 2 秒
     public class SpriteFallbackLoader : MonoBehaviour
     {
         const string k_TargetScene = "BasicScene";
@@ -63,6 +63,8 @@ namespace Unity.VRTemplate
         const float k_MoveThreshold = 0.3f;
         // テスト操作：両スティック押し込みを続ける秒数
         const float k_TestHoldTime = 3f;
+        // テスト操作：エディタで F9 と F10 を同時に押し続ける秒数
+        const float k_TestKeyHoldTime = 2f;
 
         static SpriteFallbackLoader s_Instance;
 
@@ -139,16 +141,11 @@ namespace Unity.VRTemplate
             if (m_Forced)
                 return;
 
-            if (TestKeyPressed())
-            {
-                Force();
-                return;
-            }
-
-            if (BothSticksPressed())
+            bool sticks = BothSticksPressed();
+            if (sticks || TestKeysHeld())
             {
                 m_TestHold += Time.deltaTime;
-                if (m_TestHold >= k_TestHoldTime)
+                if (m_TestHold >= (sticks ? k_TestHoldTime : k_TestKeyHoldTime))
                     Force();
             }
             else
@@ -218,11 +215,12 @@ namespace Unity.VRTemplate
                 device.SendHapticImpulse(0, 0.4f, 0.15f);
         }
 
-        static bool TestKeyPressed()
+        // Unity エディタのショートカットと重ならないよう、F9 と F10 の同時長押しにしている
+        static bool TestKeysHeld()
         {
 #if UNITY_EDITOR && ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;
-            return kb != null && kb.ctrlKey.isPressed && kb.shiftKey.isPressed && kb.f12Key.wasPressedThisFrame;
+            return kb != null && kb.f9Key.isPressed && kb.f10Key.isPressed;
 #else
             return false;
 #endif
