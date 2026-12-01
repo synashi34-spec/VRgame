@@ -9,17 +9,17 @@ using UnityEngine.InputSystem;
 
 namespace Unity.VRTemplate
 {
-    // BasicScene 再生中、まれに霧の向こうからイラストがこちらを見つめる演出。
-    // ・霧の濃さに合わせて「うっすら見える」距離に、プレイヤーの視界の外で現れる
-    // ・近づかれると下がり、離れられると付いてきて、同じ距離を保つ
-    // ・霧が晴れてはっきり見えそうになったら、霧を一時的に濃くして、隠れてから消える
-    // ・一度視界に入ったら、次に視界から外れた時点で消える（二度見するといない）
+    // BasicScene 再生中、まれに霧の向こうでイラストと鉢合わせる演出。
+    // 1. プレイヤーの進行方向（止まっていれば顔の向き）の先、霧で完全に見えない距離に静かに立つ
+    // 2. プレイヤーが進むと霧の中から姿が浮かび、うっすら見えたところで少し見つめ合う
+    // 3. こちらを向いたまま霧の奥へ後退し、霧に溶けきったら消える（後退中は追いかけても距離は縮まらない）
+    // 霧が晴れて急にはっきり見えそうになったときは、霧を一時的に濃くして隠してから消える。
     // シーンやプレハブには何も置かず、実行時に自動で起動する。FocusFog などの既存スクリプトは変更しない。
     // このフォルダ（EmojiOne Fallback）ごと消せば完全に削除できる。
     //
-    // テスト用の隠し操作（待ち時間を飛ばして、次に出現できるタイミングでプレイヤーの真右に出現させる）
+    // テスト用の隠し操作（待ち時間を飛ばして、プレイヤーの真正面の霧の先に出現させる）
     // ・VR：左右のスティックを両方押し込んだまま 3 秒（発動するとコントローラーが短く振動する）
-    // ・エディタ：Ctrl + Shift + F12
+    // ・エディタ：F9 と F10 を同時に押したまま 2 秒
     public class SpriteFallbackLoader : MonoBehaviour
     {
         const string k_TargetScene = "BasicScene";
@@ -30,39 +30,41 @@ namespace Unity.VRTemplate
         static readonly Vector2 s_IntervalMin = new Vector2(45f, 100f);
 
         // 霧越しの見え方（0 = 霧で完全に隠れる, 1 = 霧の影響なし）
-        // 出現時はこの範囲の「うっすら」になる距離を選ぶ
-        static readonly Vector2 s_SpawnVisibility = new Vector2(0.15f, 0.3f);
-        // 出現距離の下限・上限（m）。上限でもうっすらにならないほど霧が薄いときは出現しない
-        static readonly Vector2 s_DistanceLimit = new Vector2(6f, 14f);
-        // これより見えてしまったら（霧が晴れた・近づかれた）霧を濃くして隠す
-        const float k_RevealLimit = 0.45f;
-        // ここまで霧に隠れたら消す
+        // この見え方以下なら「霧に隠れている」とみなす（出現位置・消える判定に使う）
         const float k_HiddenVisibility = 0.02f;
+        // 出現位置は、霧に隠れる距離よりさらにこれだけ奥（m）
+        const float k_SpawnExtraDistance = 1.5f;
+        // 霧に隠れる距離がこの範囲に収まるときだけ出現する（霧が薄すぎるときは出ない）
+        static readonly Vector2 s_HiddenDistanceLimit = new Vector2(6f, 20f);
+        // 出現方向のばらつき（進行方向から ±度）。テスト出現では 0
+        const float k_SpawnAngleJitter = 20f;
+
+        // この見え方まで浮かび上がったら「鉢合わせ」
+        const float k_EncounterVisibility = 0.3f;
+        // 鉢合わせてから後退し始めるまで見つめ合う秒数
+        const float k_EncounterStare = 1.5f;
+        // 後退の速さ（m/s）。プレイヤーとの距離がこの速さで開いていく
+        const float k_RetreatSpeed = 2f;
+        // 鉢合わせる前に、ここまで見えてしまったら（霧が晴れた・テレポートで近づかれた）霧を濃くして隠す
+        const float k_RevealLimit = 0.5f;
         // 霧を濃くするのにかける秒数、元に戻すのにかける秒数
         const float k_ThickenTime = 2.5f;
         const float k_ReleaseTime = 5f;
-        // 距離を保つために下がる最大速度（m/s）。テレポートなどで追いつかれたら霧で隠れる
-        const float k_RetreatSpeed = 6f;
-        // 離れられたときに付いてくる最大速度（m/s）
-        const float k_FollowSpeed = 6f;
-
-        // 出現位置の、正面からの角度（視界の外）
-        static readonly Vector2 s_AngleFromFront = new Vector2(75f, 150f);
+        // 鉢合わせないまま、この秒数がたったら（霧に隠れた状態で）引っ込む
+        const float k_MaxWaitUnmet = 120f;
+        // 出現できる霧の濃さになるまで待つ最大秒数
+        const float k_PlaceTimeout = 60f;
 
         // 大きさ（等身大の胸像）と、顔がイラストのどの高さにあるか（下端=0, 上端=1）
         const float k_Width = 0.75f;
         const float k_FaceHeightRatio = 0.667f;
 
-        // 視界判定の余白（ビューポート比）。少し広めに取って、画面の端でも出入りが見えないようにする
-        const float k_ViewMargin = 0.15f;
-        // この秒数以上視界に入ったら「見られた」とみなす
-        const float k_SeenTime = 0.25f;
-        // 見られないまま、この秒数がたったら（視界の外で）引っ込む
-        const float k_MaxWaitUnseen = 90f;
-        // 出現できる場所・霧の濃さになるまで待つ最大秒数
-        const float k_PlaceTimeout = 60f;
+        // 進行方向とみなす最低速度（m/s）
+        const float k_MoveThreshold = 0.3f;
         // テスト操作：両スティック押し込みを続ける秒数
         const float k_TestHoldTime = 3f;
+        // テスト操作：エディタで F9 と F10 を同時に押し続ける秒数
+        const float k_TestKeyHoldTime = 2f;
 
         static SpriteFallbackLoader s_Instance;
 
@@ -70,7 +72,11 @@ namespace Unity.VRTemplate
         float m_Height;
         bool m_Forced;
         float m_TestHold;
-        readonly Vector3[] m_Corners = new Vector3[4];
+
+        // プレイヤーの移動方向の推定用
+        Vector3 m_LastPlayerPos;
+        Vector3 m_PlayerVelocity;
+        bool m_HasLastPos;
 
         // 霧の上書き（0 なら上書きしない）。FocusFog が Update で書いた値より濃いときだけ LateUpdate で上書きする
         float m_FogOverride;
@@ -130,19 +136,16 @@ namespace Unity.VRTemplate
 
         void Update()
         {
+            TrackPlayerVelocity();
+
             if (m_Forced)
                 return;
 
-            if (TestKeyPressed())
-            {
-                Force();
-                return;
-            }
-
-            if (BothSticksPressed())
+            bool sticks = BothSticksPressed();
+            if (sticks || TestKeysHeld())
             {
                 m_TestHold += Time.deltaTime;
-                if (m_TestHold >= k_TestHoldTime)
+                if (m_TestHold >= (sticks ? k_TestHoldTime : k_TestKeyHoldTime))
                     Force();
             }
             else
@@ -164,21 +167,32 @@ namespace Unity.VRTemplate
                 RenderSettings.fogDensity = m_FogOverride;
         }
 
+        void TrackPlayerVelocity()
+        {
+            var cam = Camera.main;
+            if (cam == null || Time.deltaTime <= 0f)
+                return;
+
+            Vector3 pos = Ground(cam.transform.position);
+            if (m_HasLastPos)
+            {
+                Vector3 v = (pos - m_LastPlayerPos) / Time.deltaTime;
+                // テレポートなどの瞬間移動は無視する
+                if (v.magnitude < 10f)
+                    m_PlayerVelocity = Vector3.Lerp(m_PlayerVelocity, v, 1f - Mathf.Exp(-4f * Time.deltaTime));
+            }
+            m_LastPlayerPos = pos;
+            m_HasLastPos = true;
+        }
+
+        // ---- テスト操作 ----
+
         void Force()
         {
             m_Forced = true;
             m_TestHold = 0f;
             Pulse(XRNode.LeftHand);
             Pulse(XRNode.RightHand);
-            TestLog("テスト出現を受け付けました");
-        }
-
-        // テスト出現のときだけ、エディタの Console に状態を出す（ビルドには含まれない）
-        [System.Diagnostics.Conditional("UNITY_EDITOR")]
-        void TestLog(string message)
-        {
-            if (m_Forced)
-                Debug.Log("[EmojiOne Fallback] " + message);
         }
 
         static bool BothSticksPressed()
@@ -201,11 +215,12 @@ namespace Unity.VRTemplate
                 device.SendHapticImpulse(0, 0.4f, 0.15f);
         }
 
-        static bool TestKeyPressed()
+        // Unity エディタのショートカットと重ならないよう、F9 と F10 の同時長押しにしている
+        static bool TestKeysHeld()
         {
 #if UNITY_EDITOR && ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;
-            return kb != null && kb.ctrlKey.isPressed && kb.shiftKey.isPressed && kb.f12Key.wasPressedThisFrame;
+            return kb != null && kb.f9Key.isPressed && kb.f10Key.isPressed;
 #else
             return false;
 #endif
@@ -239,18 +254,17 @@ namespace Unity.VRTemplate
             }
         }
 
-        // 距離 d で見え方が v になる距離・霧の濃さ（指数系の霧のみ。線形の霧では -1）
+        // 見え方が v になる距離（指数系の霧のみ）
         static float DistanceForVisibility(float density, float v)
         {
             if (density <= 1e-5f)
                 return float.PositiveInfinity;
             if (RenderSettings.fogMode == FogMode.Exponential)
                 return -Mathf.Log(v) / density;
-            if (RenderSettings.fogMode == FogMode.ExponentialSquared)
-                return Mathf.Sqrt(-Mathf.Log(v)) / density;
-            return -1f;
+            return Mathf.Sqrt(-Mathf.Log(v)) / density;
         }
 
+        // 距離 d で見え方が v になる霧の濃さ（指数系の霧のみ）
         static float DensityForVisibility(float d, float v)
         {
             d = Mathf.Max(d, 0.5f);
@@ -276,142 +290,169 @@ namespace Unity.VRTemplate
             {
                 var cam = Camera.main;
                 if (cam != null && RenderSettings.fog && RenderSettings.fogMode != FogMode.Linear)
-                    yield return Watch(cam);
-                else
-                    TestLog($"出現できません: カメラ={(cam != null ? cam.name : "なし")}, 霧={RenderSettings.fog}, 霧の種類={RenderSettings.fogMode}");
+                    yield return Encounter(cam);
 
                 m_Forced = false;
                 yield return Wait(Random.Range(s_IntervalMin.x, s_IntervalMin.y) * 60f);
             }
         }
 
-        IEnumerator Watch(Camera cam)
+        IEnumerator Encounter(Camera cam)
         {
-            // 1. 霧で「うっすら」になる距離が取れて、その場所が視界の外になるまで待つ
-            Vector3 dir = Vector3.forward;
-            float keepDistance = 0f;
-            bool placed = false;
+            // 1. 霧で完全に隠れる距離が取れるまで待ち、進行方向の霧の奥に立つ
+            float hiddenDistance = 0f;
             for (float t = 0f; t < k_PlaceTimeout && cam != null; t += Time.deltaTime)
             {
-                float targetVis = Random.Range(s_SpawnVisibility.x, s_SpawnVisibility.y);
-                float d = DistanceForVisibility(EffectiveDensity(), targetVis);
-                if (d >= s_DistanceLimit.x && d <= s_DistanceLimit.y)
-                {
-                    // テスト出現のときはプレイヤーの真右に固定する
-                    dir = m_Forced ? RightOf(cam.transform) : PickDirection(cam.transform);
-                    keepDistance = d;
-                    PlaceAt(Ground(cam.transform.position) + dir * keepDistance, cam.transform);
-                    if (!IsInView(cam))
-                    {
-                        placed = true;
-                        break;
-                    }
-                }
+                hiddenDistance = DistanceForVisibility(EffectiveDensity(), k_HiddenVisibility);
+                if (hiddenDistance >= s_HiddenDistanceLimit.x && hiddenDistance <= s_HiddenDistanceLimit.y)
+                    break;
+                hiddenDistance = 0f;
                 yield return null;
             }
 
-            if (!placed)
-            {
-                TestLog($"出現場所が見つかりませんでした: 霧の濃さ={EffectiveDensity():F3}（霧が薄すぎるか、視界の外に置けません）");
+            if (cam == null || hiddenDistance <= 0f)
                 yield break;
-            }
 
-            Vector3 anchor = Ground(cam.transform.position) + dir * keepDistance;
+            Vector3 player = Ground(cam.transform.position);
+            Vector3 dir = SpawnDirection(cam.transform);
+            Vector3 anchor = player + dir * (hiddenDistance + k_SpawnExtraDistance);
+            PlaceAt(anchor, cam.transform);
             m_Figure.gameObject.SetActive(true);
-            TestLog($"出現しました: 位置={m_Figure.position}, 距離={keepDistance:F1}m, 霧の濃さ={EffectiveDensity():F3}" +
-                    "（Scene ビューで確認できます）");
 
-            // 2. 見られるまで待つ。見られたら、次に視界から外れた時点で消える
-            //    近づかれたら下がり、はっきり見えそうになったら霧を濃くして隠れてから消える
-            float seen = 0f;
+            // 2. プレイヤーが近づいて、霧の中から浮かび上がるのを待つ（その場から動かない）
             float waited = 0f;
+            bool met = false;
             while (cam != null)
             {
-                Vector3 player = Ground(cam.transform.position);
-
-                // 距離を保つ（近づかれたら下がり、離れられたら付いてくる）
-                Vector3 offset = anchor - player;
-                float dist = offset.magnitude;
-                if (dist > 1e-3f)
-                {
-                    Vector3 wanted = player + offset / dist * keepDistance;
-                    float speed = dist < keepDistance ? k_RetreatSpeed : k_FollowSpeed;
-                    anchor = Vector3.MoveTowards(anchor, wanted, speed * Time.deltaTime);
-                }
-
                 PlaceAt(anchor, cam.transform);
-                dist = Vector3.Distance(Ground(m_Figure.position), player);
-
-                // はっきり見えそうなら、霧を濃くして隠す
-                if (m_Thickening || Visibility(EffectiveDensity(), dist) > k_RevealLimit)
-                {
-                    if (!m_Thickening)
-                    {
-                        m_Thickening = true;
-                        m_FogOverride = Mathf.Max(m_FogOverride, RenderSettings.fogDensity);
-                    }
-
-                    float target = DensityForVisibility(dist, k_HiddenVisibility * 0.5f);
-                    float rate = Mathf.Max(target - RenderSettings.fogDensity, 0.05f) / k_ThickenTime;
-                    m_FogOverride = Mathf.MoveTowards(m_FogOverride, target, rate * Time.deltaTime);
-
-                    if (Visibility(EffectiveDensity(), dist) <= k_HiddenVisibility)
-                        break;
-
-                    yield return null;
-                    continue;
-                }
-
-                bool inView = IsInView(cam);
+                float dist = DistanceTo(cam);
+                float vis = Visibility(EffectiveDensity(), dist);
                 waited += Time.deltaTime;
 
-                if (inView)
+                if (vis > k_RevealLimit)
                 {
-                    seen += Time.deltaTime;
+                    // 急にはっきり見えそうになった（霧が晴れた・テレポートで近づかれた）
+                    yield return HideInFog(cam, anchor);
+                    yield break;
                 }
-                else if (seen >= k_SeenTime || waited >= k_MaxWaitUnseen)
+
+                if (vis >= k_EncounterVisibility)
                 {
+                    met = true;
+                    break;
+                }
+
+                // 時間切れ：霧に隠れていればそのまま消え、うっすら見えていれば後退して消える
+                if (waited >= k_MaxWaitUnmet)
+                {
+                    met = vis > k_HiddenVisibility;
                     break;
                 }
 
                 yield return null;
             }
 
-            m_Figure.gameObject.SetActive(false);
-            TestLog(m_Thickening ? "霧で隠して消えました" :
-                    seen >= k_SeenTime ? "見られたあと視界から外れたので消えました" :
-                    "見られないまま時間切れで消えました");
-
-            // 霧で隠した場合は、少し濃いまま待ってから戻し始める
-            if (m_Thickening)
+            if (!met)
             {
-                for (float t = 0f; t < 1.5f; t += Time.deltaTime)
-                    yield return null;
-                m_Thickening = false;
+                m_Figure.gameObject.SetActive(false);
+                yield break;
             }
+
+            // 3. 少し見つめ合ってから、こちらを向いたまま霧の奥へ後退する
+            //    後退中はプレイヤーとの距離を保ちながら広げていくので、追いかけても縮まらない
+            float keepDistance = DistanceTo(cam);
+            float stare = 0f;
+            while (cam != null)
+            {
+                Vector3 p = Ground(cam.transform.position);
+                Vector3 offset = anchor - p;
+                float dist = offset.magnitude;
+                Vector3 away = dist > 1e-3f ? offset / dist : dir;
+
+                if (stare < k_EncounterStare)
+                    stare += Time.deltaTime;
+                else
+                    keepDistance += k_RetreatSpeed * Time.deltaTime;
+
+                // 近づかれた分は下がり、後退中は距離を広げる（離れられた分は詰めない）
+                if (dist < keepDistance)
+                    anchor = p + away * keepDistance;
+
+                PlaceAt(anchor, cam.transform);
+                dist = DistanceTo(cam);
+                float vis = Visibility(EffectiveDensity(), dist);
+
+                if (vis <= k_HiddenVisibility)
+                    break;
+
+                // 霧が晴れてはっきり見えそうなとき、またはいくら下がっても隠れきらないときは霧を濃くする
+                if (vis > k_RevealLimit || keepDistance > s_HiddenDistanceLimit.y)
+                {
+                    yield return HideInFog(cam, anchor);
+                    yield break;
+                }
+
+                yield return null;
+            }
+
+            m_Figure.gameObject.SetActive(false);
+        }
+
+        // 霧を一時的に濃くして、その場で霧に隠してから消す
+        IEnumerator HideInFog(Camera cam, Vector3 anchor)
+        {
+            m_Thickening = true;
+            m_FogOverride = Mathf.Max(m_FogOverride, RenderSettings.fogDensity);
+
+            while (cam != null)
+            {
+                PlaceAt(anchor, cam.transform);
+                float dist = DistanceTo(cam);
+                float target = DensityForVisibility(dist, k_HiddenVisibility * 0.5f);
+                float rate = Mathf.Max(target - RenderSettings.fogDensity, 0.05f) / k_ThickenTime;
+                m_FogOverride = Mathf.MoveTowards(m_FogOverride, target, rate * Time.deltaTime);
+
+                if (Visibility(EffectiveDensity(), dist) <= k_HiddenVisibility)
+                    break;
+
+                yield return null;
+            }
+
+            m_Figure.gameObject.SetActive(false);
+
+            // 少し濃いまま待ってから戻し始める
+            for (float t = 0f; t < 1.5f; t += Time.deltaTime)
+                yield return null;
+            m_Thickening = false;
+        }
+
+        // 出現方向：歩いていれば進行方向、止まっていれば顔の向き（テスト出現は顔の真正面）
+        Vector3 SpawnDirection(Transform viewer)
+        {
+            Vector3 dir;
+            if (!m_Forced && m_PlayerVelocity.magnitude >= k_MoveThreshold)
+            {
+                dir = m_PlayerVelocity.normalized;
+            }
+            else
+            {
+                dir = Vector3.ProjectOnPlane(viewer.forward, Vector3.up);
+                dir = dir.sqrMagnitude < 1e-4f ? Vector3.forward : dir.normalized;
+            }
+
+            if (!m_Forced)
+                dir = Quaternion.AngleAxis(Random.Range(-k_SpawnAngleJitter, k_SpawnAngleJitter), Vector3.up) * dir;
+            return dir;
+        }
+
+        float DistanceTo(Camera cam)
+        {
+            return Vector3.Distance(Ground(m_Figure.position), Ground(cam.transform.position));
         }
 
         static Vector3 Ground(Vector3 p)
         {
             return new Vector3(p.x, 0f, p.z);
-        }
-
-        static Vector3 RightOf(Transform viewer)
-        {
-            Vector3 right = Vector3.ProjectOnPlane(viewer.right, Vector3.up);
-            return right.sqrMagnitude < 1e-4f ? Vector3.right : right.normalized;
-        }
-
-        static Vector3 PickDirection(Transform viewer)
-        {
-            Vector3 forward = Vector3.ProjectOnPlane(viewer.forward, Vector3.up);
-            if (forward.sqrMagnitude < 1e-4f)
-                forward = Vector3.forward;
-            forward.Normalize();
-
-            float side = Random.value < 0.5f ? -1f : 1f;
-            float angle = Random.Range(s_AngleFromFront.x, s_AngleFromFront.y) * side;
-            return Quaternion.AngleAxis(angle, Vector3.up) * forward;
         }
 
         // 顔の高さをプレイヤーの目の高さに合わせ、常にこちらを向く
@@ -424,28 +465,6 @@ namespace Unity.VRTemplate
             away.y = 0f;
             if (away.sqrMagnitude > 1e-4f)
                 m_Figure.rotation = Quaternion.LookRotation(away, Vector3.up);
-        }
-
-        // イラストの四隅のどれかが（余白込みで）カメラの視界に入っているか
-        bool IsInView(Camera cam)
-        {
-            Vector3 c = m_Figure.position;
-            Vector3 r = m_Figure.right * (k_Width * 0.5f);
-            Vector3 u = m_Figure.up * (m_Height * 0.5f);
-            m_Corners[0] = c - r - u;
-            m_Corners[1] = c + r - u;
-            m_Corners[2] = c - r + u;
-            m_Corners[3] = c + r + u;
-
-            for (int i = 0; i < m_Corners.Length; i++)
-            {
-                Vector3 vp = cam.WorldToViewportPoint(m_Corners[i]);
-                if (vp.z > 0f &&
-                    vp.x > -k_ViewMargin && vp.x < 1f + k_ViewMargin &&
-                    vp.y > -k_ViewMargin && vp.y < 1f + k_ViewMargin)
-                    return true;
-            }
-            return false;
         }
     }
 }
