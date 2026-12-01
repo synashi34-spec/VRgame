@@ -12,7 +12,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 // ・つかんだ物はカメラの少し前に持つ
 // XR Interaction Toolkit の「つかむ」処理（XRGrabInteractable の selectEntered / selectExited）をそのまま使うので、
 // GrabbableItem や SpeakerHandoverZone（手を離して渡す納品）も VR と同じように動く。
-// ・ヘッドセットが動いているときは何もしない（持っている物があれば離す）
+// ・ヘッドセットや XR Device Simulator が動いているときは何もしない（持っている物があれば離す）
 // シーンに置かなくても、ゲーム開始時にカメラの子として自動で追加される。
 public class DesktopGrabInteractor : XRBaseInteractor
 {
@@ -60,7 +60,7 @@ public class DesktopGrabInteractor : XRBaseInteractor
     void Update()
     {
         // ヘッドセットが動いているときは何もしない
-        if (XRSettings.isDeviceActive)
+        if (DesktopMouseLook.UsingVrInput)
         {
             ReleaseAll();
             m_AimTarget = null;
@@ -122,7 +122,7 @@ public class DesktopGrabInteractor : XRBaseInteractor
     void OnGUI()
     {
         // 視点操作中（カーソルが消えている間）だけ、画面中央に照準を出す。つかめる物を狙うと緑になる
-        if (!showCrosshair || XRSettings.isDeviceActive || Cursor.lockState != CursorLockMode.Locked)
+        if (!showCrosshair || DesktopMouseLook.UsingVrInput || Cursor.lockState != CursorLockMode.Locked)
             return;
 
         const float size = 6f;

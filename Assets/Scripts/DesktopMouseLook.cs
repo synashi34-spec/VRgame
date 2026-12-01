@@ -3,13 +3,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 // デスクトップ（ヘッドセット未接続）のときに、マウスやキーで視点を動かす。
 // ・右クリックで視点操作の開始／終了を切り替える（Esc でも終了）。操作中はカーソルが消え、マウスの動きで視点が動く
 // ・R / F キーで上／下を向く（左右は EditorKeyMove の Q / E）
 //   ノート PC のタッチパッドはキーを押している間は反応しないことがあるので、移動しながら見回すときはキーを使う
 // ・左右の向きは XR Origin ごと回す。上下の向きは Camera Offset を傾ける
-// ・ヘッドセットが動いているときは何もしない
+// ・ヘッドセットが動いているとき、XR Device Simulator を使っているときは何もしない
+//   （シミュレーター使用中は、操作がぶつからないよう EditorKeyMove も止める。
+//    また、マウスがウィンドウの外に出ないようカーソルをロックする。Esc で外し、Game ビューのクリックで戻す）
 // シーンに置かなくても、ゲーム開始時に XR Origin へ自動で追加される。
 public class DesktopMouseLook : MonoBehaviour
 {
@@ -24,6 +27,15 @@ public class DesktopMouseLook : MonoBehaviour
     Quaternion m_PitchBase;
     float m_Pitch;
     bool m_Looking;
+
+    // ヘッドセットか XR Device Simulator で VR の入力が来ているか（デスクトップ用の操作を止める判定）
+    public static bool UsingVrInput =>
+        XRSettings.isDeviceActive ||
+        (XRDeviceSimulator.instance != null && XRDeviceSimulator.instance.isActiveAndEnabled);
+
+    bool m_KeyMoveDisabled;
+    bool m_SimCursorLocked;
+    bool m_SimCursorReleased;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Bootstrap()
@@ -57,12 +69,14 @@ public class DesktopMouseLook : MonoBehaviour
 
     void Update()
     {
-        // ヘッドセットが動いているときは何もしない（傾けていた分は戻す）
-        if (XRSettings.isDeviceActive)
+        // ヘッドセットかシミュレーターが動いているときは何もしない（傾けていた分は戻す）
+        if (UsingVrInput)
         {
             if (m_Pitch != 0f)
                 ResetPitch();
             SetLooking(false);
+            DisableKeyMoveForSimulator();
+            KeepCursorLockedForSimulator();
             return;
         }
 
@@ -124,6 +138,48 @@ public class DesktopMouseLook : MonoBehaviour
         m_Looking = looking;
         Cursor.lockState = looking ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !looking;
+    }
+
+    // シミュレーター使用中は、マウスがウィンドウの外に出ないようにカーソルをロックしておく。
+    // Esc（またはシミュレーターの \ キー）で外れたら、Game ビューをクリックするまでロックしない
+    void KeepCursorLockedForSimulator()
+    {
+        if (XRSettings.isDeviceActive)
+            return;
+
+        // 自分でロックしたのに外れている＝Esc などで外された
+        if (m_SimCursorLocked && Cursor.lockState != CursorLockMode.Locked)
+        {
+            m_SimCursorLocked = false;
+            m_SimCursorReleased = true;
+        }
+
+        if (m_SimCursorReleased)
+        {
+            var mouse = Mouse.current;
+            bool clicked = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame);
+            if (!clicked)
+                return;
+            m_SimCursorReleased = false;
+        }
+
+        if (!m_SimCursorLocked && Application.isFocused)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            m_SimCursorLocked = true;
+        }
+    }
+
+    // シミュレーターも WASD などを使うので、使用中は EditorKeyMove を止める（実行中だけ。ファイルは変更しない）
+    void DisableKeyMoveForSimulator()
+    {
+        if (m_KeyMoveDisabled || XRSettings.isDeviceActive)
+            return;
+
+        foreach (var keyMove in FindObjectsOfType<EditorKeyMove>())
+            keyMove.enabled = false;
+        m_KeyMoveDisabled = true;
     }
 
     void ResetPitch()
