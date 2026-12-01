@@ -66,9 +66,15 @@ public class SoundCut : MonoBehaviour
     public float fadeMs = 6f;
     public float loopEdgeFadeMs = 2f;
 
+    [Header("他の話者の音量")]
+    public bool duckOthers = true;
+    // 他の話者に十分近づいたとき、この話者の音量が最小でどこまで下がるか
+    [Range(0f, 1f)] public float otherSpeakerMinVolume = 0.2f;
+
     [Header("デバッグ（読み取り用）")]
     public float debugDistance;
     public float debugFocus;
+    public float debugDuck;
     public float debugAudibleRatio;
 
     // メインスレッド側
@@ -150,8 +156,7 @@ public class SoundCut : MonoBehaviour
             facing = 1f - Mathf.InverseLerp(facingFullAngle, facingNoneAngle, angle);
         }
 
-        // 内容が聞こえる度合い：主役は距離。
-        // 向きは遠いときにだけ少し足す（近づくほど効果は小さくなる）
+        // 聞こえ方：主役は距離。向きは遠いときにだけ少し足す
         float targetFocus = distanceFocus + facingReveal * (1f - distanceFocus) * facing;
 
         smoothFocus = Mathf.SmoothDamp(
@@ -159,13 +164,31 @@ public class SoundCut : MonoBehaviour
         smoothFacing = Mathf.SmoothDamp(
             smoothFacing, facing, ref facingVelocity, focusSmoothTime);
 
+        // 他の話者への注目が強いほど、この話者を小さくする
+        float duck = 0f;
+        if (duckOthers)
+        {
+            float othersMax = 0f;
+            for (int i = 0; i < All.Count; i++)
+            {
+                SoundCut other = All[i];
+                if (other == null || other == this) continue;
+                if (other.Focus > othersMax) othersMax = other.Focus;
+            }
+            // 他の話者の方が高いときだけ、その差の分だけ下げる
+            duck = Mathf.Clamp01(othersMax - smoothFocus);
+        }
+        float duckVolume = Mathf.Lerp(1f, otherSpeakerMinVolume, duck);
+
         currentFocus = smoothFocus;
-        // 音量：focus で上がり、向くとさらに少し上がる（気付くための合図）
+        // 音量：focus で上がり、向くとさらに少し上がる。他の話者が近いと下がる
         currentVolume = Mathf.Clamp01(
-            Mathf.Lerp(unfocusedVolume, 1f, smoothFocus) + facingVolumeBoost * smoothFacing);
+            Mathf.Lerp(unfocusedVolume, 1f, smoothFocus) + facingVolumeBoost * smoothFacing)
+            * duckVolume;
 
         debugDistance = distance;
         debugFocus = smoothFocus;
+        debugDuck = duck;
     }
 
     bool BuildData(int outRate)
