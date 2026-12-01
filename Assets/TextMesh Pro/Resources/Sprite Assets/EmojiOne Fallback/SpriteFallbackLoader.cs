@@ -22,6 +22,9 @@ namespace Unity.VRTemplate
     // ・エディタ：F9 と F10 を同時に押したまま 2 秒
     public class SpriteFallbackLoader : MonoBehaviour
     {
+        // 演出全体のオン／オフ。false にすると起動しない（テスト操作も効かず、霧にも一切触れない）
+        static readonly bool s_Enabled = false;
+
         const string k_TargetScene = "BasicScene";
         const string k_MaterialPath = "Sprite Assets/EmojiOne Fallback/EmojiOne Fallback";
 
@@ -86,6 +89,8 @@ namespace Unity.VRTemplate
         static void Bootstrap()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (!s_Enabled)
+                return;
             SceneManager.sceneLoaded += OnSceneLoaded;
             OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
         }
