@@ -23,7 +23,7 @@ public class QuestNotificationUI : MonoBehaviour
     {
         if (notificationText == null) return;
 
-        notificationText.text = $"{speakerName}：{itemName}達成";
+        notificationText.text = $"{speakerName}：{itemName}達成"; 
         notificationText.gameObject.SetActive(true);
 
         if (hideCoroutine != null) StopCoroutine(hideCoroutine);
