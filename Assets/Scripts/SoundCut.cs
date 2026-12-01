@@ -48,6 +48,8 @@ public class SoundCut : MonoBehaviour
     [Header("距離の設定")]
     public float farDistance = 10f;
     public float nearDistance = 1f;
+    // 小さいほど、遠くで近づいたときの変化が大きくなる（1 で直線）
+    [Range(0.3f, 1.5f)] public float focusCurvePower = 0.6f;
 
     [Header("向きの設定")]
     public bool useFacing = true;
@@ -145,8 +147,9 @@ public class SoundCut : MonoBehaviour
         if (player == null) return;
 
         float distance = Vector3.Distance(player.position, transform.position);
-        float distanceFocus = Mathf.InverseLerp(farDistance, nearDistance, distance);
 
+        float distanceFocus = Mathf.Pow(
+            Mathf.InverseLerp(farDistance, nearDistance, distance), focusCurvePower);
         // 向き：1 = 正面、0 = そっぽ
         float facing = 0f;
         if (useFacing)
