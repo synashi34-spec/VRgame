@@ -34,6 +34,7 @@ public class DesktopMouseLook : MonoBehaviour
         (XRDeviceSimulator.instance != null && XRDeviceSimulator.instance.isActiveAndEnabled);
 
     bool m_KeyMoveDisabled;
+    readonly System.Collections.Generic.List<EditorKeyMove> m_DisabledKeyMoves = new System.Collections.Generic.List<EditorKeyMove>();
     bool m_SimCursorLocked;
     bool m_SimCursorReleased;
 
@@ -79,6 +80,9 @@ public class DesktopMouseLook : MonoBehaviour
             KeepCursorLockedForSimulator();
             return;
         }
+
+        // シミュレーターから戻ったら、止めていた EditorKeyMove を有効に戻す
+        RestoreKeyMoveAfterSimulator();
 
         // キーで上下を向く（マウスの視点操作中でなくても使える）
         var kb = Keyboard.current;
@@ -177,9 +181,29 @@ public class DesktopMouseLook : MonoBehaviour
         if (m_KeyMoveDisabled || XRSettings.isDeviceActive)
             return;
 
+        m_DisabledKeyMoves.Clear();
         foreach (var keyMove in FindObjectsOfType<EditorKeyMove>())
+        {
             keyMove.enabled = false;
+            m_DisabledKeyMoves.Add(keyMove);
+        }
         m_KeyMoveDisabled = true;
+    }
+
+    void RestoreKeyMoveAfterSimulator()
+    {
+        if (!m_KeyMoveDisabled)
+            return;
+
+        foreach (var keyMove in m_DisabledKeyMoves)
+        {
+            if (keyMove != null)
+                keyMove.enabled = true;
+        }
+        m_DisabledKeyMoves.Clear();
+        m_KeyMoveDisabled = false;
+        m_SimCursorLocked = false;
+        m_SimCursorReleased = false;
     }
 
     void ResetPitch()
