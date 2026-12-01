@@ -136,33 +136,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 203322283}
-  - component: {fileID: 203322282}
+  - component: {fileID: 203322284}
   m_Layer: 0
-  m_Name: FocusManager
+  m_Name: FogManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &203322282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 203322281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 618de7bd48fbe8342b7d4fda90b19590, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  unfocusedDensity: 0.3
-  focusedDensity: 0
-  fogColor: {r: 0.6, g: 0.65, b: 0.7, a: 1}
-  smoothTime: 0.3
-  matchBackgroundToFog: 1
-  clearSkyColor: {r: 0.5, g: 0.7, b: 0.95, a: 1}
-  targetCamera: {fileID: 0}
 --- !u!4 &203322283
 Transform:
   m_ObjectHideFlags: 0
@@ -178,6 +159,24 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &203322284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203322281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 230e12d9c0c8e4b4c80ddb4a514b36c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 44071533}
+  fogColor: {r: 0.6, g: 0.65, b: 0.7, a: 1}
+  smoothTime: 0.3
+  activeTargetItem: {fileID: 387383452}
+  showItemFogClear: 0
+  targetCamera: {fileID: 1728989307}
 --- !u!1 &299639867
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: Mikan
   isHeld: 0
+  focusFog: {fileID: 203322284}
   itemAudio: {fileID: 0}
   grabSound: {fileID: 0}
   releaseSound: {fileID: 0}
@@ -855,7 +855,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: c44f6d38d4dd9d042b6388f576976b04, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -912,6 +912,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3a7c1f2452edcd4c83af7958e5b0c1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  focusFog: {fileID: 203322284}
+  targetItemMikan: {fileID: 387383452}
   speakerName: "\u8A71\u8005A"
   displayItemName: "\u307F\u304B\u3093"
   notificationUI: {fileID: 0}
@@ -1378,8 +1380,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

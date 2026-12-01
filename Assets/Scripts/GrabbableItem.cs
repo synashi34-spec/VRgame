@@ -5,12 +5,15 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class GrabbableItem : MonoBehaviour
 {
     public string itemId = "Mikan";
-    public bool isHeld = false; // 現在手で掴まれているか
+    public bool isHeld = false;
+
+    [Header("霧スクリプト連携")]
+    public FocusFog2 focusFog; // ← ここが Inspector に空欄として表示されます
 
     [Header("フィードバック")]
     public AudioSource itemAudio;
-    public AudioClip grabSound;    // 掴んだ時の音（「ギュッ」など）
-    public AudioClip releaseSound; // 離した時の音
+    public AudioClip grabSound;
+    public AudioClip releaseSound;
 
     private XRGrabInteractable grabInteractable;
 
@@ -36,7 +39,12 @@ public class GrabbableItem : MonoBehaviour
         isHeld = true;
         if (itemAudio && grabSound) itemAudio.PlayOneShot(grabSound);
 
-        // 掴んだ側のコントローラーを振動させる
+        // みかんを掴んだら霧を晴らす
+        if (focusFog != null)
+        {
+            focusFog.SetTargetItem(this.transform, true);
+        }
+
         if (args.interactorObject is XRBaseControllerInteractor controllerInteractor)
         {
             controllerInteractor.xrController.SendHapticImpulse(0.5f, 0.15f);
