@@ -14,6 +14,9 @@ public class SpeakerHandoverZone : MonoBehaviour
     public FocusFog2 focusFog;        // FogManage を紐づけ
     public Transform targetItem;      // （※不要なら空でもOKですが、そのまま残して問題ありません）
 
+    [Header("★追加：音声カット連携")]
+    public SoundCut soundCut;         // この話者の SoundCut を紐づけ
+
     [Header("話者・UI連携")]
     public string speakerName = "話者A";
     public string displayItemName = "オレンジ";
@@ -34,8 +37,6 @@ public class SpeakerHandoverZone : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (isCompleted) return;
-
-        // ★ここにあった「プレイヤーが近づいたら依頼物までの霧を晴らす処理」を削除しました
 
         // 該当アイテムが範囲に入ったか判定
         GrabbableItem item = other.GetComponentInParent<GrabbableItem>();
@@ -96,6 +97,12 @@ public class SpeakerHandoverZone : MonoBehaviour
     {
         isCompleted = true;
         item.gameObject.SetActive(false);
+
+        // ★追加：依頼達成したので話者の途切れ音声（SoundCut）を止める
+        if (soundCut != null)
+        {
+            soundCut.StopVoice();
+        }
 
         // 納品完了したら、持っていたアイテムの霧解除をオフに戻す
         if (focusFog != null)

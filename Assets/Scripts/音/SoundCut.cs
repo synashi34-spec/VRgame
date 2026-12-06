@@ -342,6 +342,20 @@ public class SoundCut : MonoBehaviour
         }
     }
 
+    // ★追加：依頼達成時などに外部から声を完全に止める
+    public void StopVoice()
+    {
+        ready = false;
+        smoothFocus = 0f;
+        currentFocus = 0f;
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+        }
+        // リストから外すことで、他の話者や環境音への影響も消す
+        All.Remove(this);
+    }
+
     void OnDestroy()
     {
         ready = false;

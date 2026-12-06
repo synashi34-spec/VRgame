@@ -891,8 +891,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   focusFog: {fileID: 203322284}
   targetItem: {fileID: 1797105808}
+  soundCut: {fileID: 642557914}
   speakerName: "\u8A71\u8005A"
-  displayItemName: "\u307F\u304B\u3093"
+  displayItemName: "\u30DF\u30AB\u30F3"
   notificationUI: {fileID: 1821992189}
   requiredItemId: Orange
   actionType: 0
@@ -1294,8 +1295,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   focusFog: {fileID: 203322284}
   targetItem: {fileID: 291737684}
+  soundCut: {fileID: 933098603}
   speakerName: "\u8A71\u8005C"
-  displayItemName: "\u3059\u3044\u304B"
+  displayItemName: "\u30B9\u30A4\u30AB"
   notificationUI: {fileID: 1821992189}
   requiredItemId: Watermelon
   actionType: 0
@@ -1785,6 +1787,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   focusFog: {fileID: 203322284}
   targetItem: {fileID: 1599492146}
+  soundCut: {fileID: 1344825028}
   speakerName: "\u8A71\u8005B"
   displayItemName: "\u308A\u3093\u3054"
   notificationUI: {fileID: 1821992189}
