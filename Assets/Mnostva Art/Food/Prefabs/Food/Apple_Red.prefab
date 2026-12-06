@@ -5,7 +5,6 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
@@ -48,17 +47,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ce35146978e41c4cb9d3536631d4b0e, type: 2}
     - target: {fileID: 919132149155446097, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
       propertyPath: m_Name
       value: Apple_Red
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5730296124824681974}
   m_SourcePrefab: {fileID: 100100000, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}
 --- !u!1 &7012504825455764868 stripped
 GameObject:
@@ -73,17 +74,9 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7012504825455764868}
   m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
+  serializedVersion: 4
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9063231097541160263, guid: 4b1e1b65b67fd3645b52fb05054a52e8, type: 3}

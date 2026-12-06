@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class SpeakerHandoverZone_B : MonoBehaviour
+public class SpeakerHandoverZone : MonoBehaviour
 {
     public enum DeliveryActionType
     {
@@ -11,16 +11,16 @@ public class SpeakerHandoverZone_B : MonoBehaviour
     }
 
     [Header("霧・ターゲット連携")]
-    public FocusFog2 focusFog;         // ← ここに FogManage を入れます
-    public Transform targetItemMikan; // ← ここに Mikan を入れます
+    public FocusFog2 focusFog;        // FogManage を紐づけ
+    public Transform targetItem;      // （※不要なら空でもOKですが、そのまま残して問題ありません）
 
     [Header("話者・UI連携")]
     public string speakerName = "話者A";
-    public string displayItemName = "みかん";
+    public string displayItemName = "オレンジ";
     public QuestNotificationUI notificationUI;
 
     [Header("依頼・アクション設定")]
-    public string requiredItemId = "Mikan";
+    public string requiredItemId = "Orange";
     public DeliveryActionType actionType = DeliveryActionType.ReleaseItem;
     public bool isCompleted = false;
 
@@ -35,15 +35,9 @@ public class SpeakerHandoverZone_B : MonoBehaviour
     {
         if (isCompleted) return;
 
-        // プレイヤーが話者に近づいたら、みかんまでの霧を晴らす
-        if (other.GetComponentInParent<Unity.XR.CoreUtils.XROrigin>() != null || other.CompareTag("Player"))
-        {
-            if (focusFog != null && targetItemMikan != null)
-            {
-                focusFog.SetTargetItem(targetItemMikan, true);
-            }
-        }
+        // ★ここにあった「プレイヤーが近づいたら依頼物までの霧を晴らす処理」を削除しました
 
+        // 該当アイテムが範囲に入ったか判定
         GrabbableItem item = other.GetComponentInParent<GrabbableItem>();
         if (item != null && item.itemId == requiredItemId)
         {
@@ -68,17 +62,11 @@ public class SpeakerHandoverZone_B : MonoBehaviour
 
         if (actionType == DeliveryActionType.ReleaseItem)
         {
-            if (!itemInZone.isHeld)
-            {
-                CompleteDelivery(itemInZone);
-            }
+            if (!itemInZone.isHeld) CompleteDelivery(itemInZone);
         }
         else if (actionType == DeliveryActionType.PressTrigger)
         {
-            if (itemInZone.isHeld && IsActivatePressed(itemInZone))
-            {
-                CompleteDelivery(itemInZone);
-            }
+            if (itemInZone.isHeld && IsActivatePressed(itemInZone)) CompleteDelivery(itemInZone);
         }
     }
 
@@ -109,7 +97,7 @@ public class SpeakerHandoverZone_B : MonoBehaviour
         isCompleted = true;
         item.gameObject.SetActive(false);
 
-        // 納品完了したら霧解除をオフに戻す
+        // 納品完了したら、持っていたアイテムの霧解除をオフに戻す
         if (focusFog != null)
         {
             focusFog.SetTargetItem(null, false);

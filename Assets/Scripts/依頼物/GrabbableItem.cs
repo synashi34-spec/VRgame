@@ -4,11 +4,9 @@ using UnityEngine.XR.Interaction.Toolkit;
 [RequireComponent(typeof(XRGrabInteractable))]
 public class GrabbableItem : MonoBehaviour
 {
-    public string itemId = "Mikan";
+    [Header("アイテム識別ID（Orange / Apple / Watermelon）")]
+    public string itemId = "Orange";
     public bool isHeld = false;
-
-    [Header("霧スクリプト連携")]
-    public FocusFog2 focusFog; // ← ここが Inspector に空欄として表示されます
 
     [Header("フィードバック")]
     public AudioSource itemAudio;
@@ -39,11 +37,7 @@ public class GrabbableItem : MonoBehaviour
         isHeld = true;
         if (itemAudio && grabSound) itemAudio.PlayOneShot(grabSound);
 
-        // みかんを掴んだら霧を晴らす
-        if (focusFog != null)
-        {
-            focusFog.SetTargetItem(this.transform, true);
-        }
+        // ★ここにあった「掴んだら霧を晴らす処理」を削除しました
 
         if (args.interactorObject is XRBaseControllerInteractor controllerInteractor)
         {

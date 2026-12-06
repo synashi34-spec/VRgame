@@ -1,4 +1,4 @@
-Shader "Custom/LocalFocusFog"
+ï»¿Shader "Custom/LocalFocusFog"
 {
     Properties
     {
@@ -15,10 +15,10 @@ Shader "Custom/LocalFocusFog"
         _ClearRadius ("Speaker Clear Radius", Float) = 2.5
         _EdgeSoftness ("Speaker Edge Softness", Float) = 2.5
 
-        [Header(Item Path Fog Settings)]
-        _ItemClearRadius ("Item Path Radius", Float) = 0.8
-        _ItemEdgeSoftness ("Item Path Softness", Float) = 1.5
-        _ItemMaxReveal ("Item Path Visibility (0-1)", Range(0, 1)) = 0.65
+        [Header(Item Beacon Fog Settings)]
+        _ItemBeaconRadius ("Item Beacon Radius", Float) = 0.5
+        _ItemBeaconSoftness ("Item Beacon Softness", Float) = 0.8
+        _ItemBeaconVisibility ("Item Beacon Visibility (0-1)", Range(0, 1)) = 0.55
     }
     SubShader
     {
@@ -59,13 +59,16 @@ Shader "Custom/LocalFocusFog"
             float _ClearRadius;
             float _EdgeSoftness;
 
-            float _ItemClearRadius;
-            float _ItemEdgeSoftness;
-            float _ItemMaxReveal;
+            float _ItemBeaconRadius;
+            float _ItemBeaconSoftness;
+            float _ItemBeaconVisibility;
 
             float4 _PlayerPos;
             float4 _SpeakerPos;
-            float4 _ItemPos;
+            // 3ã¤ã®ä¾é ¼ç‰©ã®åº§æ¨™ï¼ˆwãŒ1ãªã‚‰æœ‰åŠ¹ï¼‰
+            float4 _ItemPos0;
+            float4 _ItemPos1;
+            float4 _ItemPos2;
 
             float DistanceToSegment(float3 p, float3 a, float3 b)
             {
@@ -75,6 +78,16 @@ Shader "Custom/LocalFocusFog"
                 float t = saturate(dot(p - a, ab) / lenSq);
                 float3 projection = a + t * ab;
                 return distance(p, projection);
+            }
+
+            // ä¾é ¼ç‰©ã®å‘¨å›²ï¼ˆæ°´å¹³è·é›¢XZï¼‰ã ã‘ã†ã£ã™ã‚‰éœ§ã‚’æ™´ã‚‰ã™è¨ˆç®—
+            float CalcItemBeacon(float3 worldPos, float4 itemPos)
+            {
+                if (itemPos.w < 0.5) return 0.0;
+                // æ°´å¹³è·é›¢ã§æ¸¬ã‚‹ã“ã¨ã§ã€ä¾é ¼ç‰©ã®çœŸä¸Šã€œè¶³å…ƒã®åºŠã¾ã§ä¸¸ãæµ®ã‹ã³ä¸ŠãŒã‚‹
+                float dXZ = distance(worldPos.xz, itemPos.xz);
+                float fade = 1.0 - smoothstep(_ItemBeaconRadius, _ItemBeaconRadius + _ItemBeaconSoftness, dXZ);
+                return fade * _ItemBeaconVisibility;
             }
 
             v2f vert (appdata v)
@@ -95,12 +108,11 @@ Shader "Custom/LocalFocusFog"
                 fixed4 col = tex2D(_MainTex, i.uv) * _Color;
                 col.rgb *= ndotl;
 
-                // 0. ƒvƒŒƒCƒ„[‚Ì‘«Œ³i…•½‹——£ X, Zj‚Ì–¶‚ğí‚É‚È‚­‚·
-                // ¦‚‚³‚ğ–³‹‚µ‚Ä…•½‹——£‚¾‚¯‚Å‘ª‚é‚±‚Æ‚ÅA“ª(Main Camera)‚ÌˆÊ’u‚©‚ç‘«Œ³‚Ì°‚Ü‚ÅŠmÀ‚É°‚ê‚é
+                // 0. ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¶³å…ƒ
                 float dPlayerXZ = distance(i.worldPos.xz, _PlayerPos.xz);
                 float playerReveal = 1.0 - smoothstep(_PlayerClearRadius, _PlayerClearRadius + _PlayerEdgeSoftness, dPlayerXZ);
 
-                // 1. ˜bÒ‚Ì–¶‚Ì°‚ê‹ï‡
+                // 1. æœ€ã‚‚è¿‘ã„è©±è€…ã¨ã®é–“
                 float speakerReveal = 0.0;
                 if (_SpeakerPos.w > 0.001)
                 {
@@ -109,16 +121,12 @@ Shader "Custom/LocalFocusFog"
                     speakerReveal = spatialFade * _SpeakerPos.w;
                 }
 
-                // 2. ‚İ‚©‚ñiˆË—Š•¨j‚Ü‚Å‚Ì“¹‚Ì–¶‚Ì°‚ê‹ï‡
-                float itemReveal = 0.0;
-                if (_ItemPos.w > 0.001)
-                {
-                    float dItem = DistanceToSegment(i.worldPos, _PlayerPos.xyz, _ItemPos.xyz);
-                    float itemFade = 1.0 - smoothstep(_ItemClearRadius, _ItemClearRadius + _ItemEdgeSoftness, dItem);
-                    itemReveal = itemFade * _ItemPos.w * _ItemMaxReveal;
-                }
+                // 2. ä¾é ¼ç‰©3ã¤ã®ãƒ“ãƒ¼ã‚³ãƒ³ï¼ˆçœŸä¸Šãƒ»è¶³å…ƒã ã‘ã†ã£ã™ã‚‰æ™´ã‚Œã‚‹ï¼‰
+                float beacon0 = CalcItemBeacon(i.worldPos, _ItemPos0);
+                float beacon1 = CalcItemBeacon(i.worldPos, _ItemPos1);
+                float beacon2 = CalcItemBeacon(i.worldPos, _ItemPos2);
+                float itemReveal = max(beacon0, max(beacon1, beacon2));
 
-                // ‘«Œ³E˜bÒE‚İ‚©‚ñ‚Ì3‚Â‚Ì‚¤‚¿Å‚à°‚ê‚Ä‚¢‚é“x‡‚¢‚ğÌ—p
                 float totalReveal = max(playerReveal, max(speakerReveal, itemReveal));
                 float fogFactor = (1.0 - totalReveal) * _BaseFogAmount;
 
