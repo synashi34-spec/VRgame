@@ -180,6 +180,11 @@ MonoBehaviour:
   - {fileID: 291737684}
   enableItemBeacons: 1
   targetCamera: {fileID: 1728989307}
+--- !u!4 &269678247 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9014170785475729501, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
+  m_PrefabInstance: {fileID: 452463679}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &291737682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -950,6 +955,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   duckedRatio: 1
+  earListenRatio: 0.7
 --- !u!82 &918239851
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2612,3 +2618,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   notificationText: {fileID: 1628370678}
   displayDuration: 4
+--- !u!1 &2129134208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2129134210}
+  - component: {fileID: 2129134209}
+  m_Layer: 0
+  m_Name: EarListenManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2129134209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129134208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ebaf5961a58b644ae13a48ccafd141, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  head: {fileID: 44071533}
+  leftHand: {fileID: 269678247}
+  rightHand: {fileID: 0}
+  earLocalOffset: {x: 0.09, y: -0.03, z: -0.08}
+  fullDistance: 0.15
+  noneDistance: 0.3
+  smoothTime: 0.2
+  useSpaceKeyInEditor: 1
+  listenFocusBoost: 0.25
+  listenVolumeBoost: 0.2
+  offAxisVolume: 0.7
+  useHaptics: 1
+  hapticAmplitude: 0.15
+  hapticDuration: 0.06
+  debugAmount: 0
+  debugNearestHandDistance: 0
+--- !u!4 &2129134210
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129134208}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
