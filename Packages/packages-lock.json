@@ -285,6 +285,34 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.vrmc.gltf": {
+      "version": "https://github.com/vrm-c/UniVRM.git?path=/Assets/UniGLTF#v0.127.2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.modules.animation": "1.0.0"
+      },
+      "hash": "e16c286bb65dcbcb4da67d72999aa74e7489a038"
+    },
+    "com.vrmc.univrm": {
+      "version": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM#v0.127.2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.vrmc.gltf": "0.127.2",
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "e16c286bb65dcbcb4da67d72999aa74e7489a038"
+    },
+    "com.vrmc.vrm": {
+      "version": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM10#v0.127.2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.vrmc.gltf": "0.127.2"
+      },
+      "hash": "e16c286bb65dcbcb4da67d72999aa74e7489a038"
+    },
     "com.unity.modules.ai": {
       "version": "1.0.0",
       "depth": 0,

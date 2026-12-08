@@ -1600,6 +1600,7 @@ GameObject:
   - component: {fileID: 1344825028}
   - component: {fileID: 1344825027}
   - component: {fileID: 1344825034}
+  - component: {fileID: 1344825035}
   m_Layer: 0
   m_Name: Speaker_B
   m_TagString: Untagged
@@ -1869,6 +1870,29 @@ MonoBehaviour:
   speakerAudio: {fileID: 0}
   readySound: {fileID: 0}
   thankYouVoice: {fileID: 0}
+--- !u!114 &1344825035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344825026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a0a8f6dfbf058c1c5a09d15257f277, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelPrefab: {fileID: -1728013695380148634, guid: 56d62bce202fe15489ebe41b3f6abb73, type: 3}
+  alignFeetToCapsuleBottom: 1
+  extraOffset: {x: 0, y: 0, z: 0}
+  yaw: 0
+  facePlayer: 1
+  player: {fileID: 44071533}
+  turnSpeed: 180
+  modelAssetPath: Assets/Characters/Zundamon/Zundamon_2025_VRM10A.vrm
+  applyLocalFog: 1
+  localFogShader: {fileID: 4800000, guid: 85137e1f12f53e0fffb6c3ed430f410d, type: 3}
+  fogSourceMaterial: {fileID: 2100000, guid: 40d5f39ae0668b14f9d71f56c2981be7, type: 2}
 --- !u!1 &1628370676
 GameObject:
   m_ObjectHideFlags: 0

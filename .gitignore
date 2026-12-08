@@ -136,3 +136,11 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ずんだもん公式3Dモデル（再配布不可のため公開リポジトリに含めない）
+# モデル本体と、それを読み込んで生成されるデータは除外する。
+# .meta だけは残し、各自が同じ場所に置いたときにシーンからの参照（GUID）が切れないようにする。
+/Assets/Characters/Zundamon/**
+!/Assets/Characters/Zundamon/**/
+!/Assets/Characters/Zundamon/**/*.meta
+!/Assets/Characters/Zundamon/README.md
