@@ -436,6 +436,19 @@ MonoBehaviour:
   itemAudio: {fileID: 0}
   grabSound: {fileID: 0}
   releaseSound: {fileID: 0}
+--- !u!135 &291737688
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291737683}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.15231052
+  m_Center: {x: -0.0000054985285, y: 0.14657281, z: 0.000000044703484}
 --- !u!1 &299639867
 GameObject:
   m_ObjectHideFlags: 0
@@ -2053,6 +2066,19 @@ MonoBehaviour:
   itemAudio: {fileID: 0}
   grabSound: {fileID: 0}
   releaseSound: {fileID: 0}
+--- !u!135 &1599492150
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599492145}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.07132912
+  m_Center: {x: -0.000000074505806, y: 0.07132912, z: 0.000000022351742}
 --- !u!1 &1628370676
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,6 +2475,19 @@ MonoBehaviour:
   itemAudio: {fileID: 0}
   grabSound: {fileID: 0}
   releaseSound: {fileID: 0}
+--- !u!135 &1797105812
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797105807}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.083227
+  m_Center: {x: -0.000000037252903, y: 0.083227, z: 0}
 --- !u!1 &1821992183
 GameObject:
   m_ObjectHideFlags: 0
