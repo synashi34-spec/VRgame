@@ -239,7 +239,8 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 9efce5fe3e2b5884591c34bd02f091c9, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1738274741352792027, guid: 10b00afa48a89444da1710322e3e38e1, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 10b00afa48a89444da1710322e3e38e1, type: 3}
 --- !u!1 &291737683 stripped
 GameObject:
@@ -906,7 +907,7 @@ MonoBehaviour:
   targetItem: {fileID: 1797105808}
   soundCut: {fileID: 642557914}
   speakerName: "\u8A71\u8005A"
-  displayItemName: "\u30DF\u30AB\u30F3"
+  displayItemName: "\u307F\u304B\u3093"
   notificationUI: {fileID: 1821992189}
   requiredItemId: Orange
   actionType: 0
@@ -1310,7 +1311,7 @@ MonoBehaviour:
   targetItem: {fileID: 291737684}
   soundCut: {fileID: 933098603}
   speakerName: "\u8A71\u8005C"
-  displayItemName: "\u30B9\u30A4\u30AB"
+  displayItemName: "\u3059\u3044\u304B"
   notificationUI: {fileID: 1821992189}
   requiredItemId: Watermelon
   actionType: 0
@@ -1869,7 +1870,8 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 20900fb412c87f64a82cc36e277d364d, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5730296124824681974, guid: 74076464298f2d049b5dd4a1a759eacc, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 74076464298f2d049b5dd4a1a759eacc, type: 3}
 --- !u!1 &1599492145 stripped
 GameObject:
@@ -2278,7 +2280,8 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 6fd5f35b94ad0794bb26de29d1c5ec29, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1688156861874716269, guid: c3b5a974e84af794e8522110993f5940, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: c3b5a974e84af794e8522110993f5940, type: 3}
 --- !u!1 &1797105807 stripped
 GameObject:
