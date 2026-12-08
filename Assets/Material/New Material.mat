@@ -97,17 +97,20 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _ClearRadius: 0.8
+    - _ClearRadius: 0.5
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _EdgeSoftness: 2
+    - _EdgeSoftness: 1.8
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _ItemBeaconRadius: 0.5
+    - _ItemBeaconSoftness: 0.8
+    - _ItemBeaconVisibility: 0.55
     - _ItemClearRadius: 0.3
     - _ItemEdgeSoftness: 2
     - _ItemMaxReveal: 0.48
