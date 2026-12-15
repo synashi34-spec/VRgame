@@ -10,6 +10,14 @@ public class FakeSpeakerAudio : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
+
+        // 繰り返し再生
+        audioSource.loop = true;
+    }
+
+    private void Start()
+    {
+        PlayFakeVoice();
     }
 
     // 偽物の音声を再生する
@@ -21,7 +29,10 @@ public class FakeSpeakerAudio : MonoBehaviour
             return;
         }
 
-        audioSource.Play();
+        if (!audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
     }
 
     // 偽物の音声を停止する

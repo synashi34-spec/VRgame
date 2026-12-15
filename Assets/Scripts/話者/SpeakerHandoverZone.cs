@@ -26,11 +26,16 @@ public class SpeakerHandoverZone : MonoBehaviour
     public string requiredItemId = "Orange";
     public DeliveryActionType actionType = DeliveryActionType.ReleaseItem;
     public bool isCompleted = false;
+    
     [Header("偽物話者の設定")]
     public bool isFakeSpeaker = false;
     public FakeSpeakerAudio fakeSpeakerAudio;
 
-    [Header("���o�E�t�B�[�h�o�b�N")]
+    [Header("偽物話者の連動設定")]
+    public GameObject fakeSpeakerObject;
+    public FakeSpeakerAudio linkedFakeAudio;
+
+    [Header("演出・フィードバック")]
     public AudioSource speakerAudio;
     public AudioClip readySound;
     public AudioClip thankYouVoice;
@@ -115,6 +120,17 @@ public class SpeakerHandoverZone : MonoBehaviour
         // 本物の話者の場合は通常の納品処理
         isCompleted = true;
         item.gameObject.SetActive(false);
+        // 偽物の音声を停止
+        if (linkedFakeAudio != null)
+        {
+        linkedFakeAudio.StopFakeVoice();
+        }
+
+        // 偽物の話者を消す
+        if (fakeSpeakerObject != null)
+        {
+        fakeSpeakerObject.SetActive(false);
+        }
 
         // 話者の音声を停止
         if (soundCut != null)
