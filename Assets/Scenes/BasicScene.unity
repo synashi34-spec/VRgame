@@ -788,6 +788,60 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3817462290a1744191b575ab6095c01, type: 3}
+--- !u!1 &446029774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 446029776}
+  - component: {fileID: 446029775}
+  m_Layer: 0
+  m_Name: SpeakerRandomPlacer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &446029775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446029774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b63e5cb730ca1f46b982214688daa2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  origin: {fileID: 980033812}
+  minDistance: 4
+  maxDistance: 10
+  angleJitter: 25
+  avoidForwardAngle: 30
+  floorRenderer: {fileID: 0}
+  floorMargin: 0.5
+  useFixedSeed: 0
+  fixedSeed: 1
+  usedSeed: 0
+--- !u!4 &446029776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446029774}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 21
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &452463679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1139,6 +1193,8 @@ MonoBehaviour:
   requiredItemId: Orange
   actionType: 0
   isCompleted: 0
+  isFakeSpeaker: 0
+  fakeSpeakerAudio: {fileID: 0}
   speakerAudio: {fileID: 0}
   readySound: {fileID: 0}
   thankYouVoice: {fileID: 0}
@@ -1604,6 +1660,8 @@ MonoBehaviour:
   requiredItemId: Watermelon
   actionType: 0
   isCompleted: 0
+  isFakeSpeaker: 0
+  fakeSpeakerAudio: {fileID: 0}
   speakerAudio: {fileID: 0}
   readySound: {fileID: 0}
   thankYouVoice: {fileID: 0}
@@ -1627,6 +1685,11 @@ MonoBehaviour:
   cameraTransform: {fileID: 44071533}
   moveSpeed: 2
   turnSpeed: 90
+--- !u!4 &980033812 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7696548424635294051, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
+  m_PrefabInstance: {fileID: 452463679}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1002399317 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 930026083976683566, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -2178,9 +2241,34 @@ MonoBehaviour:
   requiredItemId: Apple
   actionType: 0
   isCompleted: 0
+  isFakeSpeaker: 0
+  fakeSpeakerAudio: {fileID: 0}
   speakerAudio: {fileID: 0}
   readySound: {fileID: 0}
   thankYouVoice: {fileID: 0}
+--- !u!114 &1344825035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344825026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a0a8f6dfbf058c1c5a09d15257f277, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelPrefab: {fileID: -1728013695380148634, guid: 56d62bce202fe15489ebe41b3f6abb73, type: 3}
+  alignFeetToCapsuleBottom: 1
+  extraOffset: {x: 0, y: 0, z: 0}
+  yaw: 0
+  facePlayer: 1
+  player: {fileID: 44071533}
+  turnSpeed: 180
+  applyLocalFog: 1
+  localFogShader: {fileID: 4800000, guid: 85137e1f12f53e0fffb6c3ed430f410d, type: 3}
+  fogSourceMaterial: {fileID: 2100000, guid: 40d5f39ae0668b14f9d71f56c2981be7, type: 2}
+  modelAssetPath: Assets/Characters/Zundamon/Zundamon_2025_VRM10A.vrm
 --- !u!1001 &1385439310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2593,29 +2681,6 @@ SphereCollider:
   serializedVersion: 2
   m_Radius: 0.07132912
   m_Center: {x: -0.000000074505806, y: 0.07132912, z: 0.000000022351742}
---- !u!114 &1344825035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344825026}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7a0a8f6dfbf058c1c5a09d15257f277, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  modelPrefab: {fileID: -1728013695380148634, guid: 56d62bce202fe15489ebe41b3f6abb73, type: 3}
-  alignFeetToCapsuleBottom: 1
-  extraOffset: {x: 0, y: 0, z: 0}
-  yaw: 0
-  facePlayer: 1
-  player: {fileID: 44071533}
-  turnSpeed: 180
-  modelAssetPath: Assets/Characters/Zundamon/Zundamon_2025_VRM10A.vrm
-  applyLocalFog: 1
-  localFogShader: {fileID: 4800000, guid: 85137e1f12f53e0fffb6c3ed430f410d, type: 3}
-  fogSourceMaterial: {fileID: 2100000, guid: 40d5f39ae0668b14f9d71f56c2981be7, type: 2}
 --- !u!1 &1628370676
 GameObject:
   m_ObjectHideFlags: 0
