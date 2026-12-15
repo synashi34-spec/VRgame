@@ -26,6 +26,9 @@ public class SpeakerHandoverZone : MonoBehaviour
     public string requiredItemId = "Orange";
     public DeliveryActionType actionType = DeliveryActionType.ReleaseItem;
     public bool isCompleted = false;
+    [Header("偽物話者の設定")]
+    public bool isFakeSpeaker = false;
+    public FakeSpeakerAudio fakeSpeakerAudio;
 
     [Header("演出・フィードバック")]
     public AudioSource speakerAudio;
@@ -93,32 +96,53 @@ public class SpeakerHandoverZone : MonoBehaviour
         }
     }
 
+    
     private void CompleteDelivery(GrabbableItem item)
     {
+        // 偽物の話者の場合
+        if (isFakeSpeaker)
+        {
+            if (fakeSpeakerAudio != null)
+            {
+                fakeSpeakerAudio.PlayFakeVoice();
+            }
+
+            // 偽物への納品は成立させない
+            itemInZone = null;
+            return;
+        }
+
+        // 本物の話者の場合は通常の納品処理
         isCompleted = true;
         item.gameObject.SetActive(false);
 
-        // ★追加：依頼達成したので話者の途切れ音声（SoundCut）を止める
+        // 話者の音声を停止
         if (soundCut != null)
         {
             soundCut.StopVoice();
         }
 
-        // 納品完了したら、持っていたアイテムの霧解除をオフに戻す
+        // 霧のターゲットを解除
         if (focusFog != null)
         {
             focusFog.SetTargetItem(null, false);
         }
 
+        // お礼の音声を再生
         if (speakerAudio && thankYouVoice)
         {
             speakerAudio.Stop();
             speakerAudio.PlayOneShot(thankYouVoice);
         }
 
+        // 完了メッセージを表示
         if (notificationUI != null)
         {
-            notificationUI.ShowCompleteMessage(speakerName, displayItemName);
+            notificationUI.ShowCompleteMessage(
+                speakerName,
+                displayItemName
+            );
         }
     }
+
 }
