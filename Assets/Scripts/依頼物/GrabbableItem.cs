@@ -4,11 +4,11 @@ using UnityEngine.XR.Interaction.Toolkit;
 [RequireComponent(typeof(XRGrabInteractable))]
 public class GrabbableItem : MonoBehaviour
 {
-    [Header("ƒAƒCƒeƒ€¯•ÊIDiOrange / Apple / Watermelonj")]
+    [Header("ã‚¢ã‚¤ãƒ†ãƒ è­˜åˆ¥IDï¼ˆOrange / Apple / Watermelonï¼‰")]
     public string itemId = "Orange";
     public bool isHeld = false;
 
-    [Header("ƒtƒB[ƒhƒoƒbƒN")]
+    [Header("ãƒ•ã‚£ãƒ¼ãƒ‰ãƒãƒƒã‚¯")]
     public AudioSource itemAudio;
     public AudioClip grabSound;
     public AudioClip releaseSound;
@@ -37,7 +37,7 @@ public class GrabbableItem : MonoBehaviour
         isHeld = true;
         if (itemAudio && grabSound) itemAudio.PlayOneShot(grabSound);
 
-        // š‚±‚±‚É‚ ‚Á‚½u’Í‚ñ‚¾‚ç–¶‚ğ°‚ç‚·ˆ—v‚ğíœ‚µ‚Ü‚µ‚½
+        // â˜…ã“ã“ã«ã‚ã£ãŸã€Œæ´ã‚“ã ã‚‰éœ§ã‚’æ™´ã‚‰ã™å‡¦ç†ã€ã‚’å‰Šé™¤ã—ã¾ã—ãŸ
 
         if (args.interactorObject is XRBaseControllerInteractor controllerInteractor)
         {

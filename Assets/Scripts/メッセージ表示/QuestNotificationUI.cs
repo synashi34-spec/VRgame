@@ -5,7 +5,7 @@ using TMPro;
 public class QuestNotificationUI : MonoBehaviour
 {
     public TextMeshProUGUI notificationText;
-    public float displayDuration = 4.0f; // ‰½•bŠÔ•\¦‚·‚é‚©
+    public float displayDuration = 4.0f; // ä½•ç§’é–“è¡¨ç¤ºã™ã‚‹ã‹
 
     private Coroutine hideCoroutine;
 
@@ -18,12 +18,12 @@ public class QuestNotificationUI : MonoBehaviour
         }
     }
 
-    // ŠO•”‚©‚çŒÄ‚Ño‚µ‚Ä‰Eã‚É’Ê’m‚ğo‚·
+    // å¤–éƒ¨ã‹ã‚‰å‘¼ã³å‡ºã—ã¦å³ä¸Šã«é€šçŸ¥ã‚’å‡ºã™
     public void ShowCompleteMessage(string speakerName, string itemName)
     {
         if (notificationText == null) return;
 
-        notificationText.text = $"{speakerName}F{itemName}’B¬"; 
+        notificationText.text = $"{speakerName}ï¼š{itemName}é”æˆ"; 
         notificationText.gameObject.SetActive(true);
 
         if (hideCoroutine != null) StopCoroutine(hideCoroutine);

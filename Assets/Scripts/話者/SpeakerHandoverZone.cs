@@ -10,19 +10,19 @@ public class SpeakerHandoverZone : MonoBehaviour
         PressTrigger
     }
 
-    [Header("���E�^�[�Q�b�g�A�g")]
-    public FocusFog2 focusFog;        // FogManage ��R�Â�
-    public Transform targetItem;      // �i���s�v�Ȃ��ł�OK�ł����A���̂܂܎c���Ė�肠��܂���j
+    [Header("霧・ターゲット連携")]
+    public FocusFog2 focusFog;        // FogManage を紐づけ
+    public Transform targetItem;      // （※不要なら空でもOKですが、そのまま残して問題ありません）
 
-    [Header("���ǉ��F�����J�b�g�A�g")]
-    public SoundCut soundCut;         // ���̘b�҂� SoundCut ��R�Â�
+    [Header("★追加：音声カット連携")]
+    public SoundCut soundCut;         // この話者の SoundCut を紐づけ
 
-    [Header("�b�ҁEUI�A�g")]
-    public string speakerName = "�b��A";
-    public string displayItemName = "�I�����W";
+    [Header("話者・UI連携")]
+    public string speakerName = "話者A";
+    public string displayItemName = "オレンジ";
     public QuestNotificationUI notificationUI;
 
-    [Header("�˗��E�A�N�V�����ݒ�")]
+    [Header("依頼・アクション設定")]
     public string requiredItemId = "Orange";
     public DeliveryActionType actionType = DeliveryActionType.ReleaseItem;
     public bool isCompleted = false;
@@ -30,7 +30,7 @@ public class SpeakerHandoverZone : MonoBehaviour
     public bool isFakeSpeaker = false;
     public FakeSpeakerAudio fakeSpeakerAudio;
 
-    [Header("���o�E�t�B�[�h�o�b�N")]
+    [Header("演出・フィードバック")]
     public AudioSource speakerAudio;
     public AudioClip readySound;
     public AudioClip thankYouVoice;
@@ -41,7 +41,7 @@ public class SpeakerHandoverZone : MonoBehaviour
     {
         if (isCompleted) return;
 
-        // �Y���A�C�e�����͈͂ɓ�����������
+        // 該当アイテムが範囲に入ったか判定
         GrabbableItem item = other.GetComponentInParent<GrabbableItem>();
         if (item != null && item.itemId == requiredItemId)
         {
