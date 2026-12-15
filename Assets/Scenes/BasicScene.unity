@@ -219,7 +219,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -1069055062760755222, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
 --- !u!1 &156137181 stripped
 GameObject:
@@ -237,9 +238,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 2.0360556
-  m_Height: 9.457303
+  m_Height: 10.99337
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 4.228663, z: -0.10542673}
+  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
 --- !u!4 &156137183 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -304,7 +305,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -1069055062760755222, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
 --- !u!1 &177857279 stripped
 GameObject:
@@ -322,9 +324,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 2.0360556
-  m_Height: 9.457303
+  m_Height: 10.99337
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 4.228663, z: -0.10542673}
+  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
 --- !u!4 &177857281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -1900,9 +1902,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 2.0360556
-  m_Height: 9.457303
+  m_Height: 10.99337
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 4.228663, z: -0.10542673}
+  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
 --- !u!1001 &1076183433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1962,7 +1964,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -1069055062760755222, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
 --- !u!4 &1076183434 stripped
 Transform:
@@ -2592,7 +2595,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -1069055062760755222, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
 --- !u!1 &1420066908 stripped
 GameObject:
@@ -2610,9 +2614,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 2.0360556
-  m_Height: 9.457303
+  m_Height: 10.99337
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 4.228663, z: -0.10542673}
+  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
 --- !u!4 &1420066910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -3153,7 +3157,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -1069055062760755222, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
 --- !u!1 &1748144001 stripped
 GameObject:
@@ -3171,9 +3176,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 2.0360556
-  m_Height: 9.457303
+  m_Height: 10.99337
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 4.228663, z: -0.10542673}
+  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
 --- !u!4 &1748144003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
