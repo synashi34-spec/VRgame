@@ -10,24 +10,24 @@ public class SpeakerHandoverZone : MonoBehaviour
         PressTrigger
     }
 
-    [Header("–¶Eƒ^[ƒQƒbƒg˜AŒg")]
-    public FocusFog2 focusFog;        // FogManage ‚ğ•R‚Ã‚¯
-    public Transform targetItem;      // i¦•s—v‚È‚ç‹ó‚Å‚àOK‚Å‚·‚ªA‚»‚Ì‚Ü‚Üc‚µ‚Ä–â‘è‚ ‚è‚Ü‚¹‚ñj
+    [Header("éœ§ãƒ»ã‚¿ãƒ¼ã‚²ãƒƒãƒˆé€£æº")]
+    public FocusFog2 focusFog;        // FogManage ã‚’ç´ã¥ã‘
+    public Transform targetItem;      // ï¼ˆâ€»ä¸è¦ãªã‚‰ç©ºã§ã‚‚OKã§ã™ãŒã€ãã®ã¾ã¾æ®‹ã—ã¦å•é¡Œã‚ã‚Šã¾ã›ã‚“ï¼‰
 
-    [Header("š’Ç‰ÁF‰¹ºƒJƒbƒg˜AŒg")]
-    public SoundCut soundCut;         // ‚±‚Ì˜bÒ‚Ì SoundCut ‚ğ•R‚Ã‚¯
+    [Header("â˜…è¿½åŠ ï¼šéŸ³å£°ã‚«ãƒƒãƒˆé€£æº")]
+    public SoundCut soundCut;         // ã“ã®è©±è€…ã® SoundCut ã‚’ç´ã¥ã‘
 
-    [Header("˜bÒEUI˜AŒg")]
-    public string speakerName = "˜bÒA";
-    public string displayItemName = "ƒIƒŒƒ“ƒW";
+    [Header("è©±è€…ãƒ»UIé€£æº")]
+    public string speakerName = "è©±è€…A";
+    public string displayItemName = "ã‚ªãƒ¬ãƒ³ã‚¸";
     public QuestNotificationUI notificationUI;
 
-    [Header("ˆË—ŠEƒAƒNƒVƒ‡ƒ“İ’è")]
+    [Header("ä¾é ¼ãƒ»ã‚¢ã‚¯ã‚·ãƒ§ãƒ³è¨­å®š")]
     public string requiredItemId = "Orange";
     public DeliveryActionType actionType = DeliveryActionType.ReleaseItem;
     public bool isCompleted = false;
 
-    [Header("‰‰oEƒtƒB[ƒhƒoƒbƒN")]
+    [Header("æ¼”å‡ºãƒ»ãƒ•ã‚£ãƒ¼ãƒ‰ãƒãƒƒã‚¯")]
     public AudioSource speakerAudio;
     public AudioClip readySound;
     public AudioClip thankYouVoice;
@@ -38,7 +38,7 @@ public class SpeakerHandoverZone : MonoBehaviour
     {
         if (isCompleted) return;
 
-        // ŠY“–ƒAƒCƒeƒ€‚ª”ÍˆÍ‚É“ü‚Á‚½‚©”»’è
+        // è©²å½“ã‚¢ã‚¤ãƒ†ãƒ ãŒç¯„å›²ã«å…¥ã£ãŸã‹åˆ¤å®š
         GrabbableItem item = other.GetComponentInParent<GrabbableItem>();
         if (item != null && item.itemId == requiredItemId)
         {
@@ -98,13 +98,13 @@ public class SpeakerHandoverZone : MonoBehaviour
         isCompleted = true;
         item.gameObject.SetActive(false);
 
-        // š’Ç‰ÁFˆË—Š’B¬‚µ‚½‚Ì‚Å˜bÒ‚Ì“rØ‚ê‰¹ºiSoundCutj‚ğ~‚ß‚é
+        // â˜…è¿½åŠ ï¼šä¾é ¼é”æˆã—ãŸã®ã§è©±è€…ã®é€”åˆ‡ã‚ŒéŸ³å£°ï¼ˆSoundCutï¼‰ã‚’æ­¢ã‚ã‚‹
         if (soundCut != null)
         {
             soundCut.StopVoice();
         }
 
-        // ”[•iŠ®—¹‚µ‚½‚çA‚Á‚Ä‚¢‚½ƒAƒCƒeƒ€‚Ì–¶‰ğœ‚ğƒIƒt‚É–ß‚·
+        // ç´å“å®Œäº†ã—ãŸã‚‰ã€æŒã£ã¦ã„ãŸã‚¢ã‚¤ãƒ†ãƒ ã®éœ§è§£é™¤ã‚’ã‚ªãƒ•ã«æˆ»ã™
         if (focusFog != null)
         {
             focusFog.SetTargetItem(null, false);
