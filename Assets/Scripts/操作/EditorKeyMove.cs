@@ -9,6 +9,15 @@ public class EditorKeyMove : MonoBehaviour
     public float moveSpeed = 2f;        // 移動の速さ（m/秒）
     public float turnSpeed = 90f;       // 回転の速さ（度/秒）
 
+    // 同じオブジェクトの CharacterController（XR Origin に付いている）。
+    // あれば木や壁のコライダーで止まるように、これを通して動かす
+    CharacterController characterController;
+
+    void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+    }
+
     void Update()
     {
         // エディタ以外（実機のビルド）では何もしない
@@ -41,6 +50,15 @@ public class EditorKeyMove : MonoBehaviour
         right.y = 0f;
         right.Normalize();
 
-        transform.position += (forward * v + right * h) * moveSpeed * Time.deltaTime;
+        Vector3 move = (forward * v + right * h) * moveSpeed * Time.deltaTime;
+
+        if (characterController != null && characterController.enabled)
+        {
+            characterController.Move(move);
+        }
+        else
+        {
+            transform.position += move;
+        }
     }
 }
