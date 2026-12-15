@@ -237,10 +237,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 2.0360556
-  m_Height: 10.99337
+  m_Radius: 0.9
+  m_Height: 9.857
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
+  m_Center: {x: 0, y: 4.0287, z: 0}
 --- !u!4 &156137183 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -323,10 +323,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 2.0360556
-  m_Height: 10.99337
+  m_Radius: 0.9
+  m_Height: 9.857
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
+  m_Center: {x: 0, y: 4.0287, z: 0}
 --- !u!4 &177857281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -1901,10 +1901,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 2.0360556
-  m_Height: 10.99337
+  m_Radius: 0.9
+  m_Height: 9.857
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
+  m_Center: {x: 0, y: 4.0287, z: 0}
 --- !u!1001 &1076183433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2613,10 +2613,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 2.0360556
-  m_Height: 10.99337
+  m_Radius: 0.9
+  m_Height: 9.857
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
+  m_Center: {x: 0, y: 4.0287, z: 0}
 --- !u!4 &1420066910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
@@ -3175,10 +3175,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 2.0360556
-  m_Height: 10.99337
+  m_Radius: 0.9
+  m_Height: 9.857
   m_Direction: 1
-  m_Center: {x: 0.015040994, y: 3.46063, z: -0.10542673}
+  m_Center: {x: 0, y: 4.0287, z: 0}
 --- !u!4 &1748144003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2191666470857331508, guid: 8b63f536dcb9512418bb18c53c2565c6, type: 3}
