@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4917993146247128472}
   - component: {fileID: 7342337950401847413}
   - component: {fileID: 3409902229899438357}
-  - component: {fileID: -2125055520639444978}
+  - component: {fileID: 5512048816432199371}
   m_Layer: 0
   m_Name: 'Tree 2 '
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-2125055520639444978
-MeshCollider:
+--- !u!136 &5512048816432199371
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -94,7 +94,7 @@ MeshCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -648762845048307919, guid: 593d4f7dc5f444843b2b02f101b56b8c, type: 3}
+  m_Radius: 0.9
+  m_Height: 6.93
+  m_Direction: 1
+  m_Center: {x: 0, y: 2.565, z: 0}
