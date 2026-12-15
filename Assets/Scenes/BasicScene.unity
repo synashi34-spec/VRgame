@@ -866,10 +866,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   origin: {fileID: 980033812}
-  minDistance: 4
-  maxDistance: 10
-  angleJitter: 25
-  avoidForwardAngle: 30
+  minDistance: 10
+  maxDistance: 20
+  angleJitter: 45
+  avoidForwardAngle: 0
   floorRenderer: {fileID: 0}
   floorMargin: 0.5
   useFixedSeed: 0
