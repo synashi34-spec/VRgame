@@ -2952,8 +2952,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8A71\u8005"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2ee7e933f7f854c40b425e247faec348, type: 2}
-  m_sharedMaterial: {fileID: 6327896681806235691, guid: 2ee7e933f7f854c40b425e247faec348, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 27493480bb409064a9ea77ea0d3d94a4, type: 2}
+  m_sharedMaterial: {fileID: 8845468612312155812, guid: 27493480bb409064a9ea77ea0d3d94a4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2983,7 +2983,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
