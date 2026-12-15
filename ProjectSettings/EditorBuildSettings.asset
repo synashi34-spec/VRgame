@@ -4,6 +4,12 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/TitleScene.unity
+    guid: 7e5c2e84f20370c4193bc3a271da794c
+  - enabled: 1
+    path: Assets/Scenes/BasicScene.unity
+    guid: 12b0977776e7b4ff9983deca499f6f9b
   m_configObjects:
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 34dbc946abe018042a15be2117d7a2bf, type: 2}

@@ -1,9 +1,10 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public void StartGame()
+    public void LoadScene()
     {
         SceneManager.LoadScene("BasicScene");
     }
